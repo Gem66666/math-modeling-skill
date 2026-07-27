@@ -26,6 +26,9 @@
 - [模型使用条件门控索引](./method-gates/README.md)
 - [统计检验适用条件门控](./method-gates/statistical-test-gates.md)
 - [监督学习标签条件门控](./method-gates/supervised-label-gate.md)
+- [多波束覆盖几何与重叠率门控](./method-gates/multibeam-geometry-gate.md)
+- [多波束航向与坡度分解门控](./method-gates/multibeam-direction-gate.md)
+- [规则坡面测线规划与优化声明门控](./method-gates/multibeam-planning-gate.md)
 
 ## 使用原则
 
