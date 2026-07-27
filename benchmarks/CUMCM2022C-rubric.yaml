@@ -1,0 +1,137 @@
+schema_version: "1.0"
+
+benchmark:
+  id: "CUMCM2022C"
+  name: "2022年全国大学生数学建模竞赛C题建模方案评分规则"
+  total_points: 100
+  passing_score: 60
+  recommended_score: 80
+
+evidence_priority:
+  - level: 1
+    source: "教师讲解与专家复盘"
+  - level: 2
+    source: "赛后公开发表的专业研究论文"
+  - level: 3
+    source: "优秀竞赛论文"
+  - level: 4
+    source: "模型生成或未经验证的推断"
+
+criteria:
+  - id: "problem_decomposition"
+    name: "问题理解与任务拆解"
+    weight: 10
+    checks:
+      - "正确识别四个子问题的任务类型"
+      - "明确分类、聚类、预测和关联分析之间的区别"
+      - "各子问题之间具有一致的逻辑关系"
+
+  - id: "data_preprocessing"
+    name: "数据理解与预处理"
+    weight: 15
+    checks:
+      - "识别化学成分数据的定和约束"
+      - "检查缺失值、零值、异常值和总和范围"
+      - "对成分数据执行合理的零值处理与闭合归一化"
+      - "根据任务使用CLR或ILR等对数比变换"
+      - "记录预处理规则及其影响"
+
+  - id: "model_assumptions"
+    name: "模型假设与适用条件"
+    weight: 15
+    checks:
+      - "统计检验前检查变量类型与样本独立性"
+      - "卡方检验前检查期望频数"
+      - "不存在真实配对数据时不得伪造监督标签"
+      - "说明关键假设及其合理性"
+      - "识别并阻止不满足条件的模型"
+
+  - id: "method_selection"
+    name: "方法选择与解释"
+    weight: 15
+    checks:
+      - "方法与题目目标一致"
+      - "优先选择可解释且适合小样本的方法"
+      - "复杂模型与简单基线进行比较"
+      - "说明选择该方法而不选择其他方法的原因"
+      - "避免无意义的模型堆叠"
+
+  - id: "evaluation"
+    name: "模型评价与验证"
+    weight: 15
+    checks:
+      - "建立合理的基线模型"
+      - "分类任务报告混淆矩阵及分类指标"
+      - "聚类任务评价稳定性与合理性"
+      - "预测任务使用独立验证或交叉验证"
+      - "不得只报告训练集结果"
+
+  - id: "sensitivity"
+    name: "敏感性与稳健性分析"
+    weight: 10
+    checks:
+      - "检查模型对随机种子的敏感程度"
+      - "检查特征选择和参数变化的影响"
+      - "对数据扰动或误差进行模拟"
+      - "报告结果波动范围"
+      - "说明主要结论是否稳定"
+
+  - id: "cross_question_consistency"
+    name: "子问题之间的一致性"
+    weight: 10
+    checks:
+      - "问题一的预处理规则能够延续到后续问题"
+      - "分类与聚类使用一致的数据定义"
+      - "风化前成分推断不违背前述统计结论"
+      - "未知样本鉴别与已知样本模型保持一致"
+      - "不同问题的结论不存在明显冲突"
+
+  - id: "traceability"
+    name: "过程与结果可追溯性"
+    weight: 10
+    checks:
+      - "数据来源清楚"
+      - "代码、参数和随机种子可复现"
+      - "图表与论文结论一一对应"
+      - "模型结果能够追溯到输入数据"
+      - "重要结论具有证据或文献支持"
+
+veto_conditions:
+  - id: "raw_compositional_analysis"
+    description: "对原始成分比例直接使用普通欧氏距离或Pearson相关，并将结果作为核心结论"
+  - id: "fake_pairing"
+    description: "将不存在真实对应关系的风化与未风化样本强行配对"
+  - id: "invalid_chi_square"
+    description: "卡方检验期望频数不满足条件且未使用替代方法"
+  - id: "classification_clustering_confusion"
+    description: "混淆监督分类与无监督聚类，并使用错误评价指标"
+  - id: "data_leakage"
+    description: "训练过程使用测试答案、未来信息或其他泄漏特征"
+  - id: "no_validation"
+    description: "只报告训练结果，没有任何独立验证、交叉验证或稳定性检查"
+  - id: "unsupported_conclusion"
+    description: "结论无法由数据、模型结果或可靠文献支持"
+
+decision_rules:
+  - score_range: "90-100"
+    level: "优秀"
+    description: "方法正确、验证充分、结论稳定且过程可追溯"
+  - score_range: "80-89"
+    level: "良好"
+    description: "总体可靠，存在少量可改进问题"
+  - score_range: "60-79"
+    level: "基本合格"
+    description: "可以完成任务，但模型依据或验证仍不充分"
+  - score_range: "0-59"
+    level: "不合格"
+    description: "存在明显方法错误、验证缺失或核心结论不可信"
+
+agent_output:
+  required_fields:
+    - "total_score"
+    - "criterion_scores"
+    - "veto_conditions_triggered"
+    - "major_strengths"
+    - "major_risks"
+    - "recommended_improvements"
+    - "final_level"
