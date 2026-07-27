@@ -40,7 +40,8 @@
 1. 先读取本文件，确认任务链与证据层级。
 2. 处理问题一的覆盖几何与重叠率时读取 [`multibeam-geometry-gate.md`](../../references/personal/method-gates/multibeam-geometry-gate.md)。
 3. 处理问题二的航向与坡度分解时读取 [`multibeam-direction-gate.md`](../../references/personal/method-gates/multibeam-direction-gate.md)。
-4. 需要制定完整解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
-5. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
+4. 处理问题三的规则坡面布线时读取 [`multibeam-planning-gate.md`](../../references/personal/method-gates/multibeam-planning-gate.md)。
+5. 需要制定完整解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
+6. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
 
-覆盖几何、方向坡度门控及培训表 1、表 2 回归测试已经建立。评价规则和反例库将在后续阶段逐项加入。
+问题一至问题三的几何、方向和规则坡面布线门控已经建立。真实网格评价规则和反例库将在后续阶段逐项加入。
