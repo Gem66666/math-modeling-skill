@@ -5,3 +5,5 @@ CLAUDE.md
 examples
 
 docs
+!benchmarks/examples/
+!benchmarks/examples/**
