@@ -38,7 +38,8 @@
 处理本案例时按需读取：
 
 1. 先读取本文件，确认任务链与证据层级。
-2. 需要制定解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
-3. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
+2. 处理问题一的覆盖几何与重叠率时读取 [`multibeam-geometry-gate.md`](../../references/personal/method-gates/multibeam-geometry-gate.md)。
+3. 需要制定完整解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
+4. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
 
-本阶段只建立案例骨架。几何公式门控、评价规则、反例库和自动测试将在后续阶段逐项加入。
+覆盖几何门控和培训表 1 回归测试已经建立。方向坡度门控、评价规则和反例库将在后续阶段逐项加入。
