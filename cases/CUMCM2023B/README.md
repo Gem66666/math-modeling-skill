@@ -42,7 +42,8 @@
 3. 处理问题二的航向与坡度分解时读取 [`multibeam-direction-gate.md`](../../references/personal/method-gates/multibeam-direction-gate.md)。
 4. 处理问题三的规则坡面布线时读取 [`multibeam-planning-gate.md`](../../references/personal/method-gates/multibeam-planning-gate.md)。
 5. 处理问题四的原始网格、局部平面和鞍点时读取 [`multibeam-terrain-gate.md`](../../references/personal/method-gates/multibeam-terrain-gate.md) 与 [`terrain-audit.md`](./terrain-audit.md)。
-6. 需要制定完整解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
-7. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
+6. 生成具体测线和三项指标时读取 [`problem4-baseline.md`](./problem4-baseline.md)。
+7. 需要制定完整解题方案时读取 [`gold-workflow.md`](./gold-workflow.md)。
+8. 需要准备项目介绍或复试问答时读取 [`oral-defense-card.md`](./oral-defense-card.md)。
 
-问题一至问题三的几何、方向和规则坡面布线门控已经建立。问题四已完成原始网格审计、局部平面、鞍点识别和可复现分区基线；下一阶段继续接入具体测线和三项全域指标。
+问题一至问题三的几何、方向和规则坡面布线门控已经建立。问题四已完成原始网格审计、局部平面、鞍点识别、分带测线和三项指标复算。当前结果是可复现的保守基线；下一阶段继续接入局部等深线方向和调度成本。
