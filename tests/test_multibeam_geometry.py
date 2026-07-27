@@ -6,9 +6,13 @@ import pytest
 
 from tools.multibeam_geometry.geometry import (
     CoverageWidths,
+    DirectionalSlopes,
     SwathInterval,
+    coverage_for_heading,
     coverage_widths,
+    depth_along_heading,
     depth_at_horizontal_offset,
+    directional_slopes,
     directional_overlap_rate,
     signed_interval_overlap_rate,
     swath_interval,
@@ -139,6 +143,92 @@ def test_swath_interval_uses_left_and_right_widths() -> None:
     interval = swath_interval(100, widths)
 
     assert interval == SwathInterval(left=70, right=150)
+
+
+@pytest.mark.parametrize(
+    ("heading", "expected"),
+    [
+        (0, DirectionalSlopes(along=-1.5, cross=0)),
+        (90, DirectionalSlopes(along=0, cross=-1.5)),
+        (180, DirectionalSlopes(along=1.5, cross=0)),
+        (270, DirectionalSlopes(along=0, cross=1.5)),
+    ],
+)
+def test_directional_slopes_at_cardinal_headings(
+    heading: float,
+    expected: DirectionalSlopes,
+) -> None:
+    actual = directional_slopes(1.5, heading)
+
+    assert actual.along == pytest.approx(expected.along, abs=1e-12)
+    assert actual.cross == pytest.approx(expected.cross, abs=1e-12)
+
+
+@pytest.mark.parametrize("heading", [0, 30, 45, 90, 135, 225, 315])
+def test_directional_slope_components_preserve_gradient(
+    heading: float,
+) -> None:
+    slopes = directional_slopes(1.5, heading)
+    component_sum = (
+        math.tan(math.radians(slopes.along)) ** 2
+        + math.tan(math.radians(slopes.cross)) ** 2
+    )
+
+    assert component_sum == pytest.approx(
+        math.tan(math.radians(1.5)) ** 2
+    )
+
+
+def test_depth_change_matches_along_slope() -> None:
+    distance = 0.3 * 1852
+    slopes = directional_slopes(1.5, 45)
+    direct = depth_along_heading(120, distance, 1.5, 45)
+    via_slope = 120 - distance * math.tan(
+        math.radians(slopes.along)
+    )
+
+    assert direct == pytest.approx(via_slope)
+
+
+def test_heading_is_periodic() -> None:
+    first = coverage_for_heading(120, 0.9 * 1852, 1.5, 45, 120)
+    repeated = coverage_for_heading(120, 0.9 * 1852, 1.5, 405, 120)
+
+    assert repeated == pytest.approx(first)
+
+
+def test_training_table_two_regression() -> None:
+    headings = [0, 45, 90, 135, 180, 225, 270, 315]
+    distances = [value * 0.3 * 1852 for value in range(8)]
+    expected = [
+        [415.69, 466.09, 516.49, 566.89, 617.29, 667.69, 718.09, 768.48],
+        [416.19, 451.87, 487.55, 523.23, 558.91, 594.59, 630.27, 665.95],
+        [416.69, 416.69, 416.69, 416.69, 416.69, 416.69, 416.69, 416.69],
+        [416.19, 380.51, 344.83, 309.15, 273.47, 237.79, 202.11, 166.43],
+        [415.69, 365.29, 314.89, 264.50, 214.10, 163.70, 113.30, 62.90],
+        [416.19, 380.51, 344.83, 309.15, 273.47, 237.79, 202.11, 166.43],
+        [416.69, 416.69, 416.69, 416.69, 416.69, 416.69, 416.69, 416.69],
+        [416.19, 451.87, 487.55, 523.23, 558.91, 594.59, 630.27, 665.95],
+    ]
+
+    actual = [
+        [
+            round(
+                coverage_for_heading(
+                    120,
+                    distance,
+                    1.5,
+                    heading,
+                    120,
+                ).total,
+                2,
+            )
+            for distance in distances
+        ]
+        for heading in headings
+    ]
+
+    assert actual == expected
 
 
 @pytest.mark.parametrize(

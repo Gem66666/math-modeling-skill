@@ -9,6 +9,7 @@ description: 计算倾斜海底上的左右覆盖宽度、总覆盖宽度和不�
 
 ```text
 references/personal/method-gates/multibeam-geometry-gate.md
+references/personal/method-gates/multibeam-direction-gate.md
 ```
 
 再调用：
@@ -17,7 +18,7 @@ references/personal/method-gates/multibeam-geometry-gate.md
 tools/multibeam_geometry/geometry.py
 ```
 
-必须显式声明坡度符号、开角是全角还是半角、宽度度量方向，以及采用的重叠率口径。
+必须显式声明坡度符号、航向角参考方向、开角是全角还是半角、宽度度量方向，以及采用的重叠率口径。
 
 方向性口径用于复现培训材料表 1；真实覆盖判断使用有符号区间交叠。不得把负重叠率截断为 0。
 

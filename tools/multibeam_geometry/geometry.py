@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import cos, radians, sin, tan
+from math import atan, cos, degrees, radians, sin, tan
 
 
 _EPSILON = 1e-12
@@ -26,6 +26,14 @@ class SwathInterval:
     @property
     def width(self) -> float:
         return self.right - self.left
+
+
+@dataclass(frozen=True)
+class DirectionalSlopes:
+    """沿测线与垂直测线方向的有符号坡度角，单位为度。"""
+
+    along: float
+    cross: float
 
 
 def coverage_widths(
@@ -68,6 +76,63 @@ def depth_at_horizontal_offset(
     if depth <= 0:
         raise ValueError("计算得到的水深必须大于 0。")
     return depth
+
+
+def directional_slopes(
+    plane_slope_degrees: float,
+    heading_degrees: float,
+) -> DirectionalSlopes:
+    """按培训材料坐标分解沿测线与横向坡度。"""
+    alpha_tangent = tan(radians(plane_slope_degrees))
+    beta = radians(heading_degrees)
+    along = degrees(atan(-alpha_tangent * cos(beta)))
+    cross = degrees(atan(-alpha_tangent * sin(beta)))
+    return DirectionalSlopes(along=along, cross=cross)
+
+
+def depth_along_heading(
+    center_depth: float,
+    distance: float,
+    plane_slope_degrees: float,
+    heading_degrees: float,
+) -> float:
+    """计算船舶沿给定航向移动后的垂直水深。"""
+    if center_depth <= 0:
+        raise ValueError("center_depth 必须大于 0。")
+    if distance < 0:
+        raise ValueError("distance 不能小于 0。")
+
+    depth = center_depth + distance * tan(
+        radians(plane_slope_degrees)
+    ) * cos(radians(heading_degrees))
+    if depth <= 0:
+        raise ValueError("计算得到的水深必须大于 0。")
+    return depth
+
+
+def coverage_for_heading(
+    center_depth: float,
+    distance: float,
+    plane_slope_degrees: float,
+    heading_degrees: float,
+    opening_degrees: float,
+) -> CoverageWidths:
+    """按航向更新水深，再用横向坡度计算覆盖宽度。"""
+    depth = depth_along_heading(
+        center_depth,
+        distance,
+        plane_slope_degrees,
+        heading_degrees,
+    )
+    slopes = directional_slopes(
+        plane_slope_degrees,
+        heading_degrees,
+    )
+    return coverage_widths(
+        depth,
+        slopes.cross,
+        opening_degrees,
+    )
 
 
 def directional_overlap_rate(
