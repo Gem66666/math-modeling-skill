@@ -67,6 +67,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 
 | 当前任务 | 额外读取 |
 |---|---|
+| 识别特殊数据类型或检查方法适用条件 | `references/personal/README.md`，再按索引读取相关知识卡或门控文件 |
 | 选模型或查算法 | `references/算法索引.md`，再读取一个或少数几个相关 `assets/*.md` |
 | 搜索论文 | `tools/paper_search/SKILL.md` |
 | 读取题目 PDF | `tools/pdf/SKILL.md` |
@@ -82,3 +83,4 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 - 引用可由 OpenAlex、AnySearch 或原始出版页面追溯。
 - 论文已按目标竞赛当届官方规则配置，篇幅目标已经确认，Word 公式可编辑，公式/图/表数量经过检查，图表编号与正文引用连续，参考文献与正文引用双向对应，DOCX 结构校验和渲染页数检查通过。
 - 所有产物位于 `PROJECT_ROOT`，`SKILL_ROOT` 未被改写。
+
