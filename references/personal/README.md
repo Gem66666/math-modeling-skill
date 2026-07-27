@@ -17,6 +17,16 @@
   - 分类、聚类、预测和相关分析规则
   - 模型门控与敏感性分析
 
+### method-gates
+
+用于检查模型和统计方法的适用条件，防止因数据条件不满足而误用方法。
+
+已建立：
+
+- [模型使用条件门控索引](./method-gates/README.md)
+- [统计检验适用条件门控](./method-gates/statistical-test-gates.md)
+- [监督学习标签条件门控](./method-gates/supervised-label-gate.md)
+
 ## 使用原则
 
 Agent 在分析赛题时，应先判断题目涉及的数据类型，再按需加载对应知识文件。
