@@ -68,6 +68,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 | 当前任务 | 额外读取 |
 |---|---|
 | 识别特殊数据类型或检查方法适用条件 | `references/personal/README.md`，再按索引读取相关知识卡或门控文件 |
+| 评价建模方案、论文初稿或优化结果 | `tools/benchmark_evaluator/SKILL.md`，并读取对应的 `benchmarks/*.yaml` 评分规则 |
 | 选模型或查算法 | `references/算法索引.md`，再读取一个或少数几个相关 `assets/*.md` |
 | 搜索论文 | `tools/paper_search/SKILL.md` |
 | 读取题目 PDF | `tools/pdf/SKILL.md` |
