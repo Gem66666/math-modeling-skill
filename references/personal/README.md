@@ -4,6 +4,16 @@
 
 ## 当前内容
 
+### workflow
+
+用于把培训资料、论文和历史赛题转化为跨题可复用能力。
+
+- [从案例提炼可迁移建模能力](./workflow/case-knowledge-distillation.md)
+  - 分离通用知识层与案例证据层
+  - 提炼数据结构、方法前提、验证和反例
+  - 防止题目常数进入通用规则
+  - 生成用户可理解、可用于复试说明的知识迁移卡
+
 ### data-types
 
 用于记录不同数据类型的识别与处理方法。
@@ -16,6 +26,10 @@
   - CLR、ILR 变换
   - 分类、聚类、预测和相关分析规则
   - 模型门控与敏感性分析
+- [空间网格数据](./data-types/spatial-grid-data.md)
+  - 坐标、单位、符号和分辨率契约
+  - 全局基线、局部化与插值边界
+  - 空间验证与原始场复算
 
 ### method-gates
 
@@ -26,6 +40,10 @@
 - [模型使用条件门控索引](./method-gates/README.md)
 - [统计检验适用条件门控](./method-gates/statistical-test-gates.md)
 - [监督学习标签条件门控](./method-gates/supervised-label-gate.md)
+- [覆盖路径规划门控](./method-gates/coverage-path-planning-gate.md)
+
+以下文件保存多波束测线案例的领域实现细节，用于验证通用空间与覆盖规划规则，不作为其他题目的默认入口：
+
 - [多波束覆盖几何与重叠率门控](./method-gates/multibeam-geometry-gate.md)
 - [多波束航向与坡度分解门控](./method-gates/multibeam-direction-gate.md)
 - [规则坡面测线规划与优化声明门控](./method-gates/multibeam-planning-gate.md)
@@ -33,9 +51,11 @@
 
 ## 使用原则
 
-Agent 在分析赛题时，应先判断题目涉及的数据类型，再按需加载对应知识文件。
+Agent 在分析赛题时，应先抽象任务和数据结构，再按需加载通用知识文件。题号案例只在需要核对具体公式、常数、运行证据或历史回归时读取。
 
 不得一次加载全部个人知识库，避免无关内容干扰模型判断。
+
+吸收新资料时，必须先执行 [案例知识提炼流程](./workflow/case-knowledge-distillation.md)。若某条知识删除题名与常数后不能迁移到至少两个不同场景，应保留在案例目录，不升级为通用规则。
 
 ## 后续计划
 
@@ -44,7 +64,6 @@ Agent 在分析赛题时，应先判断题目涉及的数据类型，再按需�
 - 小样本数据
 - 时间序列数据
 - 面板数据
-- 空间数据
 - 网络与图数据
 - 评价类问题
 - 预测类问题

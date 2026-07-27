@@ -60,6 +60,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 3. 避免直接套用过于常见的简单模型来冒充创新；创新必须来自问题结构、数据处理、约束设计、算法改进或验证方式，并说明依据。
 4. 数据判定标准按题目、官方规则、领域文献或数据分析结果确定。
 5. 不因两个模型得到相近结论就强制删除其中一个；是否保留由研究目的和证据价值决定。
+6. 吸收培训资料、优秀论文或历史赛题时，先提炼跨题可复用的问题结构、数据规律、方法门控、验证方式和反例，再把题目常数、代码与结果保留为案例证据；禁止为每道题堆叠只能命中特定题号的默认规则。
 
 ## 渐进式加载
 
@@ -67,7 +68,9 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 
 | 当前任务 | 额外读取 |
 |---|---|
+| 吸收培训资料、优秀论文或历史赛题 | `references/personal/workflow/case-knowledge-distillation.md`，先形成通用知识，再保存案例证据 |
 | 识别特殊数据类型或检查方法适用条件 | `references/personal/README.md`，再按索引读取相关知识卡或门控文件 |
+| 处理空间网格、覆盖或路径规划 | `references/personal/data-types/spatial-grid-data.md` 与 `references/personal/method-gates/coverage-path-planning-gate.md` |
 | 评价建模方案、论文初稿或优化结果 | `tools/benchmark_evaluator/SKILL.md`，并读取对应的 `benchmarks/*.yaml` 评分规则 |
 | 选模型或查算法 | `references/算法索引.md`，再读取一个或少数几个相关 `assets/*.md` |
 | 搜索论文 | `tools/paper_search/SKILL.md` |
