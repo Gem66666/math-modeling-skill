@@ -41,6 +41,18 @@
 - [统计检验适用条件门控](./method-gates/statistical-test-gates.md)
 - [监督学习标签条件门控](./method-gates/supervised-label-gate.md)
 - [覆盖路径规划门控](./method-gates/coverage-path-planning-gate.md)
+- [抽样检验与接收决策门控](./method-gates/acceptance-sampling-gate.md)
+  - 区分参数估计、假设检验和接收抽样
+  - 选择超几何、二项及近似分布
+  - 设计双方风险、OC 曲线和序贯停止规则
+- [多阶段质量与回流决策门控](./method-gates/multi-stage-quality-decision-gate.md)
+  - 先建立状态、动作、转移与收益闭环
+  - 处理拆解、返工、回收和递归成本
+  - 用枚举或动态规划约束智能优化声明
+- [参数不确定性向决策传播门控](./method-gates/uncertainty-to-decision-gate.md)
+  - 区分置信集、后验分布和鲁棒集合
+  - 评价策略稳定性、后悔值和机会成本
+  - 联合权衡信息价值与抽样成本
 
 以下文件保存多波束测线案例的领域实现细节，用于验证通用空间与覆盖规划规则，不作为其他题目的默认入口：
 
@@ -71,3 +83,4 @@ Agent 在分析赛题时，应先抽象任务和数据结构，再按需加载�
 - 分类与聚类问题
 - 模型适用条件检查
 - 历史赛题案例
+- 接收抽样与多阶段质量决策的更多跨领域回归案例
