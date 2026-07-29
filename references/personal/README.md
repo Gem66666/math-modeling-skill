@@ -8,6 +8,11 @@
 
 用于把培训资料、论文和历史赛题转化为跨题可复用能力。
 
+- [AI 辅助数学建模协作协议](./workflow/ai-collaboration-protocol.md)
+  - 用输入契约替代万能长提示词
+  - 分阶段传递事实、假设、证据和未知
+  - 用 `READY`、`NEEDS_EVIDENCE`、`BLOCKED` 控制交接
+  - 阻止补造数据、示例数字泄漏和无意义模型堆砌
 - [从案例提炼可迁移建模能力](./workflow/case-knowledge-distillation.md)
   - 分离通用知识层与案例证据层
   - 提炼数据结构、方法前提、验证和反例
@@ -98,7 +103,7 @@ Agent 在分析赛题时，应先抽象任务和数据结构，再按需加载�
 
 不得一次加载全部个人知识库，避免无关内容干扰模型判断。
 
-吸收新资料时，必须先执行 [案例知识提炼流程](./workflow/case-knowledge-distillation.md)。若某条知识删除题名与常数后不能迁移到至少两个不同场景，应保留在案例目录，不升级为通用规则。
+吸收赛题、培训讲解或论文时，执行 [案例知识提炼流程](./workflow/case-knowledge-distillation.md)。吸收 AI 提示词、协作模板或 Agent 工作流资料时，执行 [AI 协作协议](./workflow/ai-collaboration-protocol.md)，不得误建为题号案例。若某条知识删除题名与常数后不能迁移到至少两个不同场景，应保留在案例目录，不升级为通用规则。
 
 ## 后续计划
 

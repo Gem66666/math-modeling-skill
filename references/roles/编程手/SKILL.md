@@ -24,19 +24,21 @@ description: 数学建模的 Python 或 MATLAB 实现、运行、表格输出、
 
 ## 执行顺序
 
-1. 按用户要求或现有项目语言选择 Python/MATLAB；没有偏好时按模型依赖和现有环境选择并说明。
-2. 按选中的模型功能动态检查依赖，禁止一次性要求全部包：
+1. 读取 `../../personal/workflow/ai-collaboration-protocol.md`，核对可执行模型合同；只有上游状态为 `READY`，或用户提供的信息已经覆盖变量、单位、数据、公式、约束、参数、求解和验证字段时，才开始正式实现。
+2. 按用户要求或现有项目语言选择 Python/MATLAB；没有偏好时按模型依赖和现有环境选择并说明。
+3. 按选中的模型功能动态检查依赖，禁止一次性要求全部包：
    - Python：`python scripts/check_env.py --features data visualization optimization`
    - MATLAB：`check_matlab_env(["data","visualization","optimization"])`
-3. 写代码、运行、验证数值与边界条件；任何结论必须来自真实输出。
-4. 生成三类候选图，不使用网格线；统计标注必须由代码计算。
-5. 生成复现清单：`python scripts/repro_manifest.py --project-root <PROJECT_ROOT> ...`。
-6. 按 `references/质检清单.md` 验收。
+4. 写代码、运行、验证数值与边界条件；任何结论必须来自真实输出。示例数字、空白模板和假设数据必须显式标记，不能混入正式结果。
+5. 仅按分析需要生成候选图，不以固定数量制造完整感；统计标注必须由代码计算。
+6. 生成复现清单：`python scripts/repro_manifest.py --project-root <PROJECT_ROOT> ...`。
+7. 按 `references/质检清单.md` 验收；记录真实运行证据、失败项、状态和论文手可引用的结果位置。
 
 ## 何时加载
 
 | 情形 | 读取 |
 |---|---|
+| 核对可执行模型合同与交接状态 | `../../personal/workflow/ai-collaboration-protocol.md` |
 | 开始实现 | `references/工作流程.md` |
 | 使用 MATLAB | `references/MATLAB规范.md` |
 | 画图 | `references/可视化规范.md` |

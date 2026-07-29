@@ -27,8 +27,8 @@ description: 根据题目、建模分析和真实代码结果生成完整 Word �
 
 ## 执行顺序
 
-1. 读取题目、`题目分析报告.md`、`术语表格.md`、全部真实运行表格、图和代码。
-2. 用内部 Claim-Evidence 映射核对每个主张；缺证据时回退到建模手或编程手，禁止编造。
+1. 读取 `../../personal/workflow/ai-collaboration-protocol.md`、题目、`题目分析报告.md`、`术语表格.md`、全部真实运行表格、图和代码；未达到 `READY` 的上游内容只能标记为待核验，不能写成正式结论。
+2. 用内部 Claim-Evidence 映射核对每个主张；缺证据时回退到建模手或编程手，禁止用提示词示例补造数字、优缺点、效率提升或文献。
 3. 按官方结构写完整正文，引用由双引擎搜索结果和原始出版页面核验。
 4. 使用 `../../../tools/docx/SKILL.md` 和 `paper_format.py` 从官方参考模板构建 DOCX；公式必须为 Word 原生 OMML，表格必须可编辑。
 5. 运行 DOCX 结构、篇幅、公式、图表、编号引用和参考文献对应检查，再进行渲染页数抽检；所有预警必须修正，或根据当届官方规则记录明确的覆盖理由后才能交付。
@@ -37,6 +37,7 @@ description: 根据题目、建模分析和真实代码结果生成完整 Word �
 
 | 情形 | 读取 |
 |---|---|
+| 建立证据标签、Claim-Evidence 与返工状态 | `../../personal/workflow/ai-collaboration-protocol.md` |
 | 开始写作 | `references/工作流程.md` |
 | 组织章节 | `references/章节模板.md` |
 | 生成 Word | `references/论文格式规范.md`、`../../../tools/docx/SKILL.md` |
