@@ -21,6 +21,8 @@
 
 | 任务 | 读取 |
 |---|---|
+| 完整建模、多轮 AI 协作或提示词评审 | `personal/workflow/ai-collaboration-protocol.md` |
+| 识别数据类型或方法适用条件 | `personal/README.md`，再按索引读取少量知识卡 |
 | 选模型 | `roles/建模手/references/建模设计理论.md` |
 | 查具体算法 | `算法索引.md`，再读取一个匹配的 `../assets/*.md` |
 | Python/MATLAB 实现 | `roles/编程手/references/工作流程.md` |

@@ -52,6 +52,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 - 编程手发现公式不完整、约束冲突或模型不可实现时，停止猜测，在对话中列出证据并回到建模手修正两个 Markdown 交付物。
 - 论文手发现关键结论没有真实结果、图表或文献支撑时，回到编程手或建模手补齐，禁止编造。
 - 修正后从被阻断阶段继续，不重复已通过的阶段。
+- 所有阶段按 `references/personal/workflow/ai-collaboration-protocol.md` 标记事实、运行结果、假设、推断与未知；阶段结尾给出 `READY`、`NEEDS_EVIDENCE` 或 `BLOCKED`，只有 `READY` 才能作为正式下游输入。
 
 ## 建模约束
 
@@ -61,6 +62,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 4. 数据判定标准按题目、官方规则、领域文献或数据分析结果确定。
 5. 不因两个模型得到相近结论就强制删除其中一个；是否保留由研究目的和证据价值决定。
 6. 吸收培训资料、优秀论文或历史赛题时，先提炼跨题可复用的问题结构、数据规律、方法门控、验证方式和反例，再把题目常数、代码与结果保留为案例证据；禁止为每道题堆叠只能命中特定题号的默认规则。
+7. 不执行“一次生成整题”的万能提示词。模型数量、假设、公式、图表、参考文献和篇幅由题目结构、真实证据与当届官方规则决定；提示词中的示例不得进入正式结果。
 
 ## 渐进式加载
 
@@ -68,6 +70,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 
 | 当前任务 | 额外读取 |
 |---|---|
+| 完整建模、多轮 AI 协作、评审或改写数学建模提示词 | `references/personal/workflow/ai-collaboration-protocol.md`，按输入契约、阶段门控与状态标签推进 |
 | 吸收培训资料、优秀论文或历史赛题 | `references/personal/workflow/case-knowledge-distillation.md`，先形成通用知识，再保存案例证据 |
 | 识别特殊数据类型或检查方法适用条件 | `references/personal/README.md`，再按索引读取相关知识卡或门控文件 |
 | 处理空间网格、覆盖或路径规划 | `references/personal/data-types/spatial-grid-data.md` 与 `references/personal/method-gates/coverage-path-planning-gate.md` |
