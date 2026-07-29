@@ -74,6 +74,7 @@ description: 当用户要求数学建模、建模竞赛、建模分析、代码�
 | 设计抽样检验、批次接收或继续抽样规则 | `references/personal/method-gates/acceptance-sampling-gate.md`；需要二项方案时再加载 `tools/acceptance_sampling/SKILL.md` |
 | 处理检测、装配、拆解、返工或回收的多阶段决策 | `references/personal/method-gates/multi-stage-quality-decision-gate.md` |
 | 将估计、预测或抽样误差传导到策略 | `references/personal/method-gates/uncertainty-to-decision-gate.md` |
+| 处理动态调度、共享资源、滚动重排或随机故障 | 依次读取 `discrete-event-scheduling-gate.md`、`rolling-horizon-rescheduling-gate.md` 和 `stochastic-simulation-validation-gate.md`；生成时间表后加载 `tools/schedule_validator/SKILL.md` |
 | 评价建模方案、论文初稿或优化结果 | `tools/benchmark_evaluator/SKILL.md`，并读取对应的 `benchmarks/*.yaml` 评分规则 |
 | 选模型或查算法 | `references/算法索引.md`，再读取一个或少数几个相关 `assets/*.md` |
 | 搜索论文 | `tools/paper_search/SKILL.md` |
