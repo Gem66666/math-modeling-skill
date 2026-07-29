@@ -30,6 +30,18 @@ STOCHASTIC_SIMULATION_GATE = (
     ROOT
     / "references/personal/method-gates/stochastic-simulation-validation-gate.md"
 )
+VISIBILITY_GATE = (
+    ROOT
+    / "references/personal/method-gates/visibility-occlusion-geometry-gate.md"
+)
+INTERVAL_UNION_GATE = (
+    ROOT
+    / "references/personal/method-gates/interval-union-objective-gate.md"
+)
+MIXED_COORDINATION_GATE = (
+    ROOT
+    / "references/personal/method-gates/mixed-discrete-continuous-coordination-gate.md"
+)
 
 
 def read_text(path: Path) -> str:
@@ -47,6 +59,9 @@ def test_transferable_resources_exist_and_are_routed() -> None:
         DYNAMIC_SCHEDULING_GATE,
         ROLLING_HORIZON_GATE,
         STOCHASTIC_SIMULATION_GATE,
+        VISIBILITY_GATE,
+        INTERVAL_UNION_GATE,
+        MIXED_COORDINATION_GATE,
     ):
         assert path.is_file(), f"缺少通用知识文件：{path}"
 
@@ -61,6 +76,10 @@ def test_transferable_resources_exist_and_are_routed() -> None:
     assert "rolling-horizon-rescheduling-gate.md" in skill_text
     assert "stochastic-simulation-validation-gate.md" in skill_text
     assert "tools/schedule_validator/SKILL.md" in skill_text
+    assert "visibility-occlusion-geometry-gate.md" in skill_text
+    assert "interval-union-objective-gate.md" in skill_text
+    assert "mixed-discrete-continuous-coordination-gate.md" in skill_text
+    assert "tools/interval_union/SKILL.md" in skill_text
 
 
 def test_cases_point_to_general_knowledge_before_domain_details() -> None:
@@ -90,6 +109,16 @@ def test_cases_point_to_general_knowledge_before_domain_details() -> None:
     case_detail_position = case_2018.index("source-evidence.md")
     assert max(general_positions) < case_detail_position
 
+    case_2025 = read_text(ROOT / "cases/CUMCM2025A/README.md")
+    general_positions_2025 = [
+        case_2025.index("visibility-occlusion-geometry-gate.md"),
+        case_2025.index("interval-union-objective-gate.md"),
+        case_2025.index("mixed-discrete-continuous-coordination-gate.md"),
+        case_2025.index("tools/interval_union/SKILL.md"),
+    ]
+    case_detail_position_2025 = case_2025.index("source-evidence.md")
+    assert max(general_positions_2025) < case_detail_position_2025
+
 
 def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
     generic_text = "\n".join(
@@ -104,6 +133,9 @@ def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
             DYNAMIC_SCHEDULING_GATE,
             ROLLING_HORIZON_GATE,
             STOCHASTIC_SIMULATION_GATE,
+            VISIBILITY_GATE,
+            INTERVAL_UNION_GATE,
+            MIXED_COORDINATION_GATE,
         )
     )
 
@@ -118,6 +150,26 @@ def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
         "CNC",
         "8 小时",
         "1% 故障",
+        "CUMCM2025",
+        "FY1",
+        "M1",
+        "烟幕",
     )
     for token in forbidden_case_specific_tokens:
         assert token not in generic_text
+
+
+def test_new_gates_include_transfer_scenarios_and_stop_conditions() -> None:
+    for path in (VISIBILITY_GATE, INTERVAL_UNION_GATE, MIXED_COORDINATION_GATE):
+        text = read_text(path)
+        assert "强制停止条件" in text
+        assert "跨题迁移" in text
+        assert text.count("### ") >= 2
+
+
+def test_2025_case_preserves_evidence_boundaries() -> None:
+    evidence = read_text(ROOT / "cases/CUMCM2025A/source-evidence.md")
+    assert "空白结果模板" in evidence
+    assert "不是训练数据或历史最优解" in evidence
+    assert "示意而非真实答案" in evidence
+    assert "未证明任何元启发式达到全局最优" in evidence
