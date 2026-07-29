@@ -42,6 +42,23 @@ MIXED_COORDINATION_GATE = (
     ROOT
     / "references/personal/method-gates/mixed-discrete-continuous-coordination-gate.md"
 )
+MECHANISTIC_PDE_GATE = (
+    ROOT
+    / "references/personal/method-gates/mechanistic-pde-modeling-gate.md"
+)
+INVERSE_PARAMETER_GATE = (
+    ROOT
+    / "references/personal/method-gates/inverse-parameter-identifiability-gate.md"
+)
+PDE_VERIFICATION_GATE = (
+    ROOT
+    / "references/personal/method-gates/pde-discretization-verification-gate.md"
+)
+SIMULATION_DESIGN_GATE = (
+    ROOT
+    / "references/personal/method-gates/simulation-constrained-design-gate.md"
+)
+FIELD_SNAPSHOT_TOOL = ROOT / "tools/field_snapshot_audit/SKILL.md"
 
 
 def read_text(path: Path) -> str:
@@ -62,6 +79,11 @@ def test_transferable_resources_exist_and_are_routed() -> None:
         VISIBILITY_GATE,
         INTERVAL_UNION_GATE,
         MIXED_COORDINATION_GATE,
+        MECHANISTIC_PDE_GATE,
+        INVERSE_PARAMETER_GATE,
+        PDE_VERIFICATION_GATE,
+        SIMULATION_DESIGN_GATE,
+        FIELD_SNAPSHOT_TOOL,
     ):
         assert path.is_file(), f"缺少通用知识文件：{path}"
 
@@ -80,6 +102,11 @@ def test_transferable_resources_exist_and_are_routed() -> None:
     assert "interval-union-objective-gate.md" in skill_text
     assert "mixed-discrete-continuous-coordination-gate.md" in skill_text
     assert "tools/interval_union/SKILL.md" in skill_text
+    assert "mechanistic-pde-modeling-gate.md" in skill_text
+    assert "inverse-parameter-identifiability-gate.md" in skill_text
+    assert "pde-discretization-verification-gate.md" in skill_text
+    assert "simulation-constrained-design-gate.md" in skill_text
+    assert "tools/field_snapshot_audit/SKILL.md" in skill_text
 
 
 def test_cases_point_to_general_knowledge_before_domain_details() -> None:
@@ -119,6 +146,17 @@ def test_cases_point_to_general_knowledge_before_domain_details() -> None:
     case_detail_position_2025 = case_2025.index("source-evidence.md")
     assert max(general_positions_2025) < case_detail_position_2025
 
+    case_2018a = read_text(ROOT / "cases/CUMCM2018A/README.md")
+    general_positions_2018a = [
+        case_2018a.index("mechanistic-pde-modeling-gate.md"),
+        case_2018a.index("inverse-parameter-identifiability-gate.md"),
+        case_2018a.index("pde-discretization-verification-gate.md"),
+        case_2018a.index("simulation-constrained-design-gate.md"),
+        case_2018a.index("tools/field_snapshot_audit/SKILL.md"),
+    ]
+    case_detail_position_2018a = case_2018a.index("source-evidence.md")
+    assert max(general_positions_2018a) < case_detail_position_2018a
+
 
 def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
     generic_text = "\n".join(
@@ -136,6 +174,10 @@ def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
             VISIBILITY_GATE,
             INTERVAL_UNION_GATE,
             MIXED_COORDINATION_GATE,
+            MECHANISTIC_PDE_GATE,
+            INVERSE_PARAMETER_GATE,
+            PDE_VERIFICATION_GATE,
+            SIMULATION_DESIGN_GATE,
         )
     )
 
@@ -154,13 +196,28 @@ def test_general_references_do_not_embed_case_identifiers_or_results() -> None:
         "FY1",
         "M1",
         "烟幕",
+        "CUMCM2018",
+        "CUMCM2020",
+        "高温作业服",
+        "炉温曲线",
+        "allresults",
+        "117.41",
+        "17.6mm",
     )
     for token in forbidden_case_specific_tokens:
         assert token not in generic_text
 
 
 def test_new_gates_include_transfer_scenarios_and_stop_conditions() -> None:
-    for path in (VISIBILITY_GATE, INTERVAL_UNION_GATE, MIXED_COORDINATION_GATE):
+    for path in (
+        VISIBILITY_GATE,
+        INTERVAL_UNION_GATE,
+        MIXED_COORDINATION_GATE,
+        MECHANISTIC_PDE_GATE,
+        INVERSE_PARAMETER_GATE,
+        PDE_VERIFICATION_GATE,
+        SIMULATION_DESIGN_GATE,
+    ):
         text = read_text(path)
         assert "强制停止条件" in text
         assert "跨题迁移" in text
@@ -173,3 +230,15 @@ def test_2025_case_preserves_evidence_boundaries() -> None:
     assert "不是训练数据或历史最优解" in evidence
     assert "示意而非真实答案" in evidence
     assert "未证明任何元启发式达到全局最优" in evidence
+
+
+def test_2018a_case_preserves_evidence_boundaries() -> None:
+    evidence = read_text(ROOT / "cases/CUMCM2018A/source-evidence.md")
+    assert "输出模板" in evidence
+    assert "不是已计算结果、训练标签或论文复现证据" in evidence
+    assert "两份 `.dat` 都是仿真输出，不是独立测量数据" in evidence
+    assert "同一曲线不能同时充当标定和独立验证" in read_text(
+        ROOT / "cases/CUMCM2018A/oral-defense-card.md"
+    )
+    assert "未证明任一论文的参数具有唯一可辨识性" in evidence
+    assert "未证明任何离散搜索达到连续全局最优" in evidence

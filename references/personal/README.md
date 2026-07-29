@@ -71,6 +71,19 @@
 - [离散分配与连续参数协同优化门控](./method-gates/mixed-discrete-continuous-coordination-gate.md)
   - 检查分层求解的独立性与贡献可加性
   - 用精确基线和联合复核约束元启发式结论
+- [守恒律与多区域 PDE 机理建模门控](./method-gates/mechanistic-pde-modeling-gate.md)
+  - 从储存、通量和源项建立完整定解问题
+  - 审计维度约简、边界、界面、单位和守恒
+- [机理模型参数反演与可辨识性门控](./method-gates/inverse-parameter-identifiability-gate.md)
+  - 分离前向模型、观测算子、误差模型与参数约束
+  - 区分拟合、可辨识性、独立验证和决策稳健性
+- [PDE 离散化、稳定性与代码验证门控](./method-gates/pde-discretization-verification-gate.md)
+  - 检查稳定条件、网格收敛、对流振荡和 ADI 分裂
+  - 阻止陈旧注释、失效制造解和模型—代码边界不一致
+- [仿真约束设计优化门控](./method-gates/simulation-constrained-design-gate.md)
+  - 从轨迹提取峰值、斜率和阈值持续时间
+  - 先利用单调性和可分解性，再选择优化器
+  - 将参数重估、策略重优化和约束裕度连成稳健性闭环
 
 以下文件保存多波束测线案例的领域实现细节，用于验证通用空间与覆盖规划规则，不作为其他题目的默认入口：
 
@@ -104,3 +117,4 @@ Agent 在分析赛题时，应先抽象任务和数据结构，再按需加载�
 - 接收抽样与多阶段质量决策的更多跨领域回归案例
 - 动态调度工具的容量、空间冲突与任务守恒扩展
 - 连续目标遮挡与区间并集的更多跨领域回归案例
+- 反演参数的置信区间、制造解和守恒回归工具
